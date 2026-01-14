@@ -5,37 +5,36 @@ public class PlayerMovement : MonoBehaviour
     public float moveSpeed = 5f;
     public float smoothSpeed = 10f;
 
-    private Vector3 remoteTarget;
+    private Vector3 remoteTargetLocal;
     private bool useSmoothing;
 
     void Update()
     {
         if (useSmoothing)
         {
-            transform.position = Vector3.Lerp(
-                transform.position,
-                remoteTarget,
+            transform.localPosition = Vector3.Lerp(
+                transform.localPosition,
+                remoteTargetLocal,
                 smoothSpeed * Time.deltaTime
             );
         }
     }
 
-   
+    // Called by LOCAL controller
     public void MoveLocal(Vector3 input)
     {
-        Vector3 move = input * moveSpeed * Time.deltaTime;
-        transform.position += move;
+        transform.localPosition += input * moveSpeed * Time.deltaTime;
     }
 
-   
-    public void ApplyRemotePosition(Vector3 position)
+    // Called by REMOTE controller (simulated server update)
+    public void ApplyRemoteLocalPosition(Vector3 localPos)
     {
-        remoteTarget = position;
+        remoteTargetLocal = localPos;
         useSmoothing = true;
     }
 
-    public Vector3 GetPosition()
+    public Vector3 GetLocalPosition()
     {
-        return transform.position;
+        return transform.localPosition;
     }
 }

@@ -14,7 +14,7 @@ public class RemotePlayerController : BasePlayerController
 
     private void OnServerUpdate(byte[] data)
     {
-        Vector3 decoded = PositionCompressor.Decompress(data);
-        movement.ApplyRemotePosition(decoded);
+        Vector3 decodedLocal = PositionCompressor.Decompress(data);
+        movement.ApplyRemoteLocalPosition(decodedLocal);
     }
 }

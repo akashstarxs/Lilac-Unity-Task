@@ -18,7 +18,7 @@ public class LocalPlayerController : BasePlayerController
 
     void SendPositionToServer()
     {
-        byte[] compressed = PositionCompressor.Compress(movement.GetPosition());
+        byte[] compressed = PositionCompressor.Compress(movement.GetLocalPosition());
         ServerSimulator.ReceiveFromClient(compressed);
     }
 }

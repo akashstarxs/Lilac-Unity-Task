@@ -2,14 +2,16 @@ using UnityEngine;
 
 public abstract class BasePlayerController : MonoBehaviour
 {
+    [SerializeField]
     protected PlayerMovement movement;
 
     protected virtual void Awake()
     {
-        movement = GetComponent<PlayerMovement>();
         if (movement == null)
         {
-            Debug.LogError("PlayerMovement component missing.");
+            Debug.LogError(
+                $"{gameObject.name}: PlayerMovement reference not assigned in inspector."
+            );
         }
     }
 }
