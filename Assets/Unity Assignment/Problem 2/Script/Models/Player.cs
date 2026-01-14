@@ -1,16 +1,16 @@
 using UnityEngine;
 
-public class Player : MonoBehaviour
+public class Player:MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private WeaponController WeaponController;
+    
+    public void FireWeapon()
     {
-        
+        WeaponController.FireCurrent();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void SwitchWeapon(int slotIndex)
     {
-        
+        WeaponController.Switch(slotIndex);
     }
 }

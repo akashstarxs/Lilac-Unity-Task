@@ -1,18 +1,36 @@
-public class WeaponHUD
+using UnityEngine;
+
+public class WeaponHUD : MonoBehaviour
 {
-    public void Bind(WeaponController controller)
+    [SerializeField] private WeaponController weaponController;
+
+    void OnEnable()
     {
-        controller.OnWeaponChanged += UpdateWeapon;
-        controller.OnAmmoChanged += UpdateAmmo;
+        if (weaponController == null)
+        {
+            Debug.LogError("WeaponHUD: WeaponController reference not assigned.");
+            return;
+        }
+
+        weaponController.OnWeaponChanged += UpdateWeapon;
+        weaponController.OnAmmoChanged += UpdateAmmo;
+    }
+
+    void OnDisable()
+    {
+        if (weaponController == null) return;
+
+        weaponController.OnWeaponChanged -= UpdateWeapon;
+        weaponController.OnAmmoChanged -= UpdateAmmo;
     }
 
     private void UpdateWeapon(Gun gun)
     {
-       // Change weapon
+        // Update equipped weapon 
     }
 
     private void UpdateAmmo(Gun gun)
     {
-        // reload ammo
+        // Update current ammo and total ammo 
     }
 }

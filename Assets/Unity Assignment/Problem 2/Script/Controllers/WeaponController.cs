@@ -1,35 +1,46 @@
 using System;
+using UnityEngine;
 
-public class WeaponController
+public class WeaponController : MonoBehaviour
 {
-    public Gun PrimaryOne { get; private set; }
-    public Gun PrimaryTwo { get; private set; }
-    public Gun Secondary { get; private set; }
+    [Header("Weapon Slots")]
+    [SerializeField] private Gun primaryOne;
+    [SerializeField] private Gun primaryTwo;
+    [SerializeField] private Gun secondary;
 
     public Gun CurrentWeapon { get; private set; }
-
     public WeaponState CurrentState { get; private set; }
 
     public event Action<Gun> OnWeaponChanged;
     public event Action<Gun> OnAmmoChanged;
 
-    public void Equip(Gun primaryOne, Gun primaryTwo, Gun secondary)
+    void Start()
     {
-        PrimaryOne = primaryOne;
-        PrimaryTwo = primaryTwo;
-        Secondary = secondary;
+        Equip(primaryOne, primaryTwo, secondary);
+    }
 
-        CurrentWeapon = PrimaryOne;
+    public void Equip(Gun p1, Gun p2, Gun sec)
+    {
+        primaryOne = p1;
+        primaryTwo = p2;
+        secondary = sec;
+
+        CurrentWeapon = primaryOne;
+        CurrentState = WeaponState.Idle;
+
         OnWeaponChanged?.Invoke(CurrentWeapon);
     }
 
     public void Switch(int slotIndex)
     {
+        if (CurrentState == WeaponState.Reloading)
+            return;
+
         switch (slotIndex)
         {
-            case 1: CurrentWeapon = PrimaryOne; break;
-            case 2: CurrentWeapon = PrimaryTwo; break;
-            case 3: CurrentWeapon = Secondary; break;
+            case 1: CurrentWeapon = primaryOne; break;
+            case 2: CurrentWeapon = primaryTwo; break;
+            case 3: CurrentWeapon = secondary; break;
             default: return;
         }
 
@@ -50,7 +61,7 @@ public class WeaponController
 
     public void Reload()
     {
-        if (CurrentWeapon == null)
+        if (CurrentWeapon == null || CurrentState == WeaponState.Reloading)
             return;
 
         CurrentState = WeaponState.Reloading;
